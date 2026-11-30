@@ -141,6 +141,12 @@ if (
             });
         }
 
+// Confirma que o pedido ainda existe após a leitura do corpo.
+if (!orders.includes(order)) {
+    return sendJSON(res, 404, {
+        error: 'Pedido não encontrado'
+    });
+}
         order.status = body.status;
 
         return sendJSON(res, 200, order);
