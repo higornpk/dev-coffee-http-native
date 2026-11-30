@@ -102,6 +102,58 @@ const server = http.createServer(async (req, res) => {
         }
     }
 
+
+// Atualiza o status de um pedido.
+if (
+    method === 'PATCH' &&
+    /^\/orders\/\d+\/status$/.test(pathname)
+) {
+    const id = Number(pathname.split('/')[2]);
+    const order = orders.find(order => order.id === id);
+
+    if (!order) {
+        return sendJSON(res, 404, {
+            error: 'Pedido não encontrado'
+        });
+    }
+
+    try {
+        const body = await readBody(req);
+        const validStatuses = ['pendente', 'pronto', 'cancelado'];
+
+        if (!validStatuses.includes(body?.status)) {
+            return sendJSON(res, 400, {
+                error: 'Status inválido'
+            });
+        }
+
+        order.status = body.status;
+
+        return sendJSON(res, 200, order);
+    } catch (error) {
+        return sendJSON(res, 400, {
+            error: 'Corpo da requisição inválido'
+        });
+    }
+}
+
+// Exclui um pedido pelo ID.
+if (method === 'DELETE' && /^\/orders\/\d+$/.test(pathname)) {
+    const id = Number(pathname.split('/')[2]);
+    const index = orders.findIndex(order => order.id === id);
+
+    if (index === -1) {
+        return sendJSON(res, 404, {
+            error: 'Pedido não encontrado'
+        });
+    }
+
+    orders.splice(index, 1);
+
+    res.writeHead(204);
+    return res.end();
+}
+
     // Trata rotas e métodos não previstos.
     return sendJSON(res, 404, {
         error: 'Rota não encontrada'
