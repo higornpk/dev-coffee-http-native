@@ -40,7 +40,21 @@ function readBody(req) {
 
 // Servidor HTTP nativo.
 const server = http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://localhost');
+    let url;
+
+    try {
+        if (!req.url?.startsWith('/') || req.url.startsWith('//')) {
+            return sendJSON(res, 404, {
+                error: 'Rota não encontrada'
+            });
+        }
+
+        url = new URL(req.url, 'http://localhost');
+    } catch (error) {
+        return sendJSON(res, 404, {
+            error: 'Rota não encontrada'
+        });
+    }
     const pathname = url.pathname;
     const method = req.method;
 

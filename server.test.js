@@ -103,3 +103,13 @@ test('Testa o ciclo completo de pedidos da Dev Coffee API', async () => {
     response = await request('PUT', '/orders');
     assert.equal(response.status, 404);
 });
+
+test('URL inválida não encerra o servidor', async () => {
+    const invalid = await request('GET', '//');
+
+    assert.equal(invalid.status, 404);
+
+    const valid = await request('GET', '/orders');
+
+    assert.equal(valid.status, 200);
+});
