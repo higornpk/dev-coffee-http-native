@@ -114,6 +114,62 @@ Os status permitidos são:
 
 Os pedidos são armazenados em memória e serão perdidos quando o servidor for encerrado.
 
+
+## Exemplos utilizando cURL
+
+Inicie o servidor no diretório do projeto com `npm start`.
+
+Os comandos abaixo utilizam a sintaxe do Bash e podem ser
+executados no Git Bash. Os exemplos pressupõem um servidor
+recém-iniciado e devem ser executados na ordem apresentada.
+
+### Cadastrar pedido
+
+```bash
+curl -i -X POST http://localhost:3000/orders \
+  -H "Content-Type: application/json" \
+  -d '{"client":"Carlos","item":"Cappuccino"}'
+```
+
+### Listar pedidos
+
+```bash
+curl -i http://localhost:3000/orders
+```
+
+### Consultar pedido por ID
+
+```bash
+curl -i http://localhost:3000/orders/1
+```
+
+### Filtrar pedidos
+
+```bash
+curl -i "http://localhost:3000/orders?status=pendente"
+```
+
+### Atualizar status
+
+```bash
+curl -i -X PATCH http://localhost:3000/orders/1/status \
+  -H "Content-Type: application/json" \
+  -d '{"status":"pronto"}'
+```
+
+### Excluir pedido
+
+```bash
+curl -i -X DELETE http://localhost:3000/orders/1
+```
+
+### Consultar rota inexistente
+
+```bash
+curl -i http://localhost:3000/invalid
+```
+
+
 ## Testes automatizados
 
 Inicie o servidor em um terminal:
