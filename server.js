@@ -180,6 +180,22 @@ if (method === 'DELETE' && /^\/orders\/\d+$/.test(pathname)) {
     });
 });
 
+// Rejeita requisições CONNECT não suportadas pela API.
+server.on('connect', (req, socket) => {
+    const body = JSON.stringify({
+        error: 'Rota não encontrada'
+    });
+
+    socket.end(
+        'HTTP/1.1 404 Not Found\r\n' +
+        'Content-Type: application/json; charset=utf-8\r\n' +
+        `Content-Length: ${Buffer.byteLength(body)}\r\n` +
+        'Connection: close\r\n' +
+        '\r\n' +
+        body
+    );
+});
+
 // Inicialização do servidor.
 server.listen(PORT, () => {
     console.log(`Dev Coffee API rodando em http://localhost:${PORT}`);
